@@ -12,11 +12,10 @@ const Footer2 = () => {
           <div className="col-12">
             <div className="footer-top-bar">
               <p className="footer-motto">"{siteConfig.motto}"</p>
-              <span className="footer-address-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>{contactData.zoneAHQ.address}</span>
             </div>
           </div>
         </div>
-        <div className="row mt-5 gy-4">
+        <div className="row mt-4 gy-4">
           <div className="col-lg-6 col-md-6">
             <div className="footer-brand">
               <Link href="/" className="footer-logo-link">
@@ -40,26 +39,142 @@ const Footer2 = () => {
         <div className="footer-bottom"><p className="copyright">&copy; {currentYear} {siteConfig.name}. All rights reserved.</p></div>
       </div>
       <style jsx>{`
-        .mssn-footer-section { background-color: #08382a; color: #ffffff; padding: clamp(60px, 8vw, 80px) 0 30px; margin-top: 2rem; position: relative; }
-        .footer-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-        .footer-motto { font-size: 1rem; font-weight: 500; color: #C59D5F; margin: 0; font-style: italic; }
-        .footer-address-line { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
-        .footer-logo-link { text-decoration: none; display: flex; margin-bottom: 1rem; }
-        .footer-logo-img { object-fit: contain; height: 45px; width: auto; } /* Consistent smaller height */
-        .footer-desc { color: rgba(255, 255, 255, 0.7); line-height: 1.6; max-width: 450px; font-size: 0.95rem; margin-bottom: 0; }
-        .footer-title { font-size: 1rem; font-weight: 600; color: #ffffff; margin-bottom: 1.2rem; letter-spacing: 0.5px; }
-        .footer-contact { margin-bottom: 1.5rem; }
-        .contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.5; }
-        .contact-item svg { flex-shrink: 0; margin-top: 2px; color: #C59D5F; }
-        .contact-item a { color: #e2e8f0; text-decoration: none; transition: color 0.2s ease; }
-        .contact-item a:hover { color: #C59D5F; }
-        .social-links { display: flex; gap: 12px; }
-        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #ffffff; transition: all 0.3s ease; }
-        .social-links a:hover { background: #C59D5F; color: #08382a; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(197, 157, 95, 0.3); }
-        .footer-bottom { display: flex; justify-content: center; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 40px; padding-top: 20px; }
-        .copyright { color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0; text-align: center; }
-        @media (max-width: 991px) { .footer-address-line { width: 100%; justify-content: flex-start; } }
-        @media (max-width: 767px) { .footer-top-bar { flex-direction: column; align-items: flex-start; gap: 10px; } .footer-bottom { flex-direction: column; text-align: center; } .footer-desc { max-width: 100%; } }
+        .mssn-footer-section {
+          background-color: #08382a;
+          color: #ffffff;
+          padding: clamp(30px, 5vw, 50px) 0 30px; /* Reduced top spacing */
+          margin-top: 2rem;
+          position: relative;
+        }
+        .footer-top-bar {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding-bottom: 1rem; /* Tighter spacing */
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-motto {
+          font-size: 1rem;
+          font-weight: 500;
+          color: #C59D5F;
+          margin: 0;
+          font-style: italic;
+          text-align: center;
+          width: 100%;
+        }
+        .footer-logo-link {
+          text-decoration: none;
+          display: flex;
+          margin-bottom: 1rem;
+        }
+        .footer-logo-img {
+          object-fit: contain;
+          height: 45px;
+          width: auto;
+        }
+        .footer-desc {
+          color: rgba(255, 255, 255, 0.7);
+          line-height: 1.6;
+          max-width: 450px;
+          font-size: 0.95rem;
+          margin-bottom: 0;
+        }
+        .footer-title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #ffffff;
+          margin-bottom: 1.2rem;
+          letter-spacing: 0.5px;
+        }
+        .footer-contact {
+          margin-bottom: 1.5rem;
+        }
+        .contact-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          margin-bottom: 12px;
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 0.95rem;
+          line-height: 1.5;
+        }
+        .contact-item svg {
+          flex-shrink: 0;
+          margin-top: 2px;
+          color: #C59D5F;
+        }
+        .contact-item a {
+          color: #e2e8f0;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .contact-item a:hover {
+          color: #C59D5F;
+        }
+        .social-links {
+          display: flex;
+          gap: 12px;
+        }
+        .social-links a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.1);
+          color: #ffffff;
+          transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+          background: #C59D5F;
+          color: #08382a;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(197, 157, 95, 0.3);
+        }
+        .footer-bottom {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          margin-top: 40px;
+          padding-top: 20px;
+        }
+        .copyright {
+          color: rgba(255, 255, 255, 0.6);
+          font-size: 0.9rem;
+          margin: 0;
+          text-align: center;
+        }
+        @media (max-width: 767px) {
+          .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+          }
+          .footer-logo-img {
+            height: 32px; /* Scaled down for mobile */
+          }
+          .footer-desc {
+            max-width: 100%;
+            text-align: center;
+          }
+          .footer-title {
+            text-align: center;
+          }
+          .footer-contact {
+            text-align: center;
+          }
+          .contact-item {
+            justify-content: center;
+          }
+          .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+          }
+        }
       `}</style>
     </footer>
   );
