@@ -1,28 +1,28 @@
-import Footer from "@/components/layout/footer/Footer";
+import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import BlogMain from "@/components/layout/main/BlogMain";
-import Cta from "@/components/sections/cta/Cta";
 import BackToTop from "@/components/shared/others/BackToTop";
-import HeaderSpace from "@/components/shared/others/HeaderSpace";
-import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
+import { GetPublicUpdates } from "@/libs/getPublicUpdates";
+import { connection } from "next/server";
 
-export default function Blogs() {
+export const revalidate = 60;
+export const metadata = {
+	title: "News & Updates | MSSN A-Zone",
+	description: "The latest stories, announcements, and moments from MSSN A-Zone.",
+};
+
+export default async function BlogsPage() {
+	await connection();
+	const { Updates, Status } = await GetPublicUpdates();
+
 	return (
-		<div>
+		<>
 			<BackToTop />
 			<Header />
-			<Header isStickyHeader={true} />
-			<div id="smooth-wrapper">
-				<div id="smooth-content">
-					<main>
-						<HeaderSpace />
-						<BlogMain />
-						<Cta />
-					</main>
-					<Footer />
-				</div>
-			</div>
-			<ClientWrapper />
-		</div>
+			<main className="mssn-news-main">
+				<BlogMain Updates={Updates} Status={Status} />
+			</main>
+			<Footer2 />
+		</>
 	);
 }

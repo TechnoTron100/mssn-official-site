@@ -18,6 +18,7 @@ const Header = () => {
       { label: "Leadership", id: "leadership" },
       { label: "Impact", id: "stats" },
       { label: "FAQ", id: "faq" },
+      { label: "News", id: "news", href: "/blogs" },
     ],
     []
   );
@@ -29,6 +30,8 @@ const Header = () => {
       const offset = header ? header.offsetHeight + 20 : 20;
       const top = element.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top, behavior: "smooth" });
+    } else {
+      window.location.href = `/#${id}`;
     }
     setIsMobileMenuOpen(false);
   };
@@ -77,8 +80,14 @@ const Header = () => {
           </Link>
           {/* ... rest of the header structure ... */}
           <nav className="desktop-nav">
-            {navLinks.map((link) => (
-              <button key={`desktop-${link.id}`} className={`nav-link ${activeSection === link.id ? "active" : ""}`} onClick={() => scrollToSection(link.id)}>{link.label}</button>
+            {navLinks.map((NavigationLink) => NavigationLink.href ? (
+              <Link key={`desktop-${NavigationLink.id}`} href={NavigationLink.href} className={`nav-link ${activeSection === NavigationLink.id ? "active" : ""}`}>
+                {NavigationLink.label}
+              </Link>
+            ) : (
+              <button key={`desktop-${NavigationLink.id}`} className={`nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => scrollToSection(NavigationLink.id)}>
+                {NavigationLink.label}
+              </button>
             ))}
           </nav>
           <button className="cta-btn" onClick={() => scrollToSection("contact")}>Explore</button>
@@ -89,8 +98,14 @@ const Header = () => {
       </div>
       <div className={`mobile-menu ${isMobileMenuOpen ? "mobile-menu-open" : ""}`}>
         <nav className="mobile-nav">
-          {navLinks.map((link) => (
-            <button key={`mobile-${link.id}`} className={`mobile-nav-link ${activeSection === link.id ? "active" : ""}`} onClick={() => scrollToSection(link.id)}>{link.label}</button>
+          {navLinks.map((NavigationLink) => NavigationLink.href ? (
+            <Link key={`mobile-${NavigationLink.id}`} href={NavigationLink.href} className={`mobile-nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => setIsMobileMenuOpen(false)}>
+              {NavigationLink.label}
+            </Link>
+          ) : (
+            <button key={`mobile-${NavigationLink.id}`} className={`mobile-nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => scrollToSection(NavigationLink.id)}>
+              {NavigationLink.label}
+            </button>
           ))}
           <button className="mobile-cta-btn" onClick={() => scrollToSection("contact")}>Explore</button>
         </nav>
@@ -103,7 +118,7 @@ const Header = () => {
         .logo-link { text-decoration: none; display: flex; align-items: center; }
         .logo-img { object-fit: contain; height: 40px; width: auto; } /* Restrained height */
         .desktop-nav { display: flex; align-items: center; gap: 2.2rem; }
-        .nav-link { position: relative; background: none; border: none; color: #1A1A1A; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.95rem; cursor: pointer; padding: 8px 0; transition: color 0.3s ease; }
+        .nav-link { position: relative; background: none; border: none; color: #1A1A1A; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.95rem; cursor: pointer; padding: 8px 0; transition: color 0.3s ease; text-decoration: none; }
         .nav-link::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; border-radius: 3px; background: #C59D5F; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .nav-link:hover { color: #0A4D3C; }
         .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
@@ -118,7 +133,7 @@ const Header = () => {
         .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; background: rgba(253, 251, 248, 0.99); backdrop-filter: blur(16px); border-top: 1px solid rgba(197, 157, 95, 0.15); }
         .mobile-menu-open { max-height: 500px; padding: 20px 0; }
         .mobile-nav { display: flex; flex-direction: column; gap: 22px; align-items: center; }
-        .mobile-nav-link { background: none; border: none; color: #1A1A1A; font-weight: 500; font-size: 1.1rem; cursor: pointer; transition: color 0.2s ease; position: relative; padding: 4px 0; }
+        .mobile-nav-link { background: none; border: none; color: #1A1A1A; font-weight: 500; font-size: 1.1rem; cursor: pointer; transition: color 0.2s ease; position: relative; padding: 4px 0; text-decoration: none; }
         .mobile-nav-link::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; border-radius: 2px; background: #C59D5F; transform: scaleX(0); transition: transform 0.3s ease; }
         .mobile-nav-link:hover { color: #0A4D3C; }
         .mobile-nav-link.active { color: #0A4D3C; }
