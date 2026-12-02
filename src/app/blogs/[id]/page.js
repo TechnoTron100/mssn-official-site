@@ -1,40 +1,32 @@
-import Footer from "@/components/layout/footer/Footer";
+import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import BlogDetailsMain from "@/components/layout/main/BlogDetailsMain";
-import Cta from "@/components/sections/cta/Cta";
 import BackToTop from "@/components/shared/others/BackToTop";
-import HeaderSpace from "@/components/shared/others/HeaderSpace";
-import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
-import getBlogs from "@/libs/getBlogs";
+import { GetPublicUpdate } from "@/libs/getPublicUpdates";
 import { notFound } from "next/navigation";
-const items = getBlogs();
 
-export default async function BlogDetails({ params }) {
-	const { id } = await params;
-	const isExistItem = items?.find(({ id: id1 }) => id1 === parseInt(id));
-	if (!isExistItem) {
+export const revalidate = 60;
+export const metadata = {
+	title: "News Update | MSSN A-Zone",
+	description: "Read the latest published update from MSSN A-Zone.",
+};
+
+export default async function BlogDetailsPage(PageProps) {
+	const { id: Id } = await PageProps.params;
+	const { Update, Status } = await GetPublicUpdate(Id);
+
+	if (Status === "not-found") {
 		notFound();
 	}
+
 	return (
-		<div>
+		<>
 			<BackToTop />
 			<Header />
-			<Header isStickyHeader={true} />
-			<div id="smooth-wrapper">
-				<div id="smooth-content">
-					<main>
-						<HeaderSpace />
-						<BlogDetailsMain currentItemId={parseInt(id)} />
-						<Cta />
-					</main>
-					<Footer />
-				</div>
-			</div>
-			<ClientWrapper />
-		</div>
+			<main className="mssn-news-main">
+				<BlogDetailsMain Update={Update} />
+			</main>
+			<Footer2 />
+		</>
 	);
-}
-
-export async function generateStaticParams() {
-	return items?.map(({ id }) => ({ id: id.toString() }));
 }
