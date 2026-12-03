@@ -1,0 +1,12 @@
+.mssn-content-page { min-height: 55vh; }
+.mssn-page-directory { padding: 90px 0; background: #fdfbf8; }
+.mssn-page-directory__eyebrow { color: #0a4d3c; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.mssn-page-directory h2 { color: #0a4d3c; font-family: var(--tj-ff-heading, Georgia, serif); margin-bottom: 32px; }
+.mssn-page-directory__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mssn-page-directory__card { display: flex; flex-direction: column; padding: 26px; border: 1px solid #e6dfd1; border-radius: 14px; background: white; text-decoration: none; color: #34463d; }
+.mssn-page-directory__card:hover { border-color: #c59d5f; color: #0a4d3c; }
+.mssn-page-directory__card h3 { color: #0a4d3c; font-size: 1.2rem; }
+.mssn-page-directory__card p { flex: 1; margin-bottom: 16px; }
+.mssn-page-directory__card span { color: #a77b3b; font-size: 1.3rem; }
+@media (max-width: 991px) { .mssn-page-directory__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) { .mssn-page-directory { padding: 60px 0; } .mssn-page-directory__grid { grid-template-columns: 1fr; } }
