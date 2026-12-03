@@ -1,69 +1,30 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const Header = () => {
-  // ... existing state and logic (navLinks, scrollToSection, handleScroll, etc.)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
-
-  const navLinks = useMemo(
-    () => [
-      { label: "Home", id: "hero" },
-      { label: "About", id: "about" },
-      { label: "Aims & Programs", id: "aims" },
-      { label: "Our Structure", id: "structure" },
-      { label: "Leadership", id: "leadership" },
-      { label: "Impact", id: "stats" },
-      { label: "FAQ", id: "faq" },
-      { label: "News", id: "news", href: "/blogs" },
-    ],
-    []
-  );
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const header = document.querySelector(".app-header");
-      const offset = header ? header.offsetHeight + 20 : 20;
-      const top = element.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top, behavior: "smooth" });
-    } else {
-      window.location.href = `/#${id}`;
-    }
-    setIsMobileMenuOpen(false);
-  };
-
-  const handleScroll = useCallback(() => {
-    const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
-    let current = "hero";
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= window.innerHeight / 2) {
-        current = section.id;
-      }
-    }
-    setActiveSection(current);
-    setScrolled(window.scrollY > 20);
-  }, [navLinks]);
+  const Pathname = usePathname();
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Aims & Programs", href: "/aims" },
+    { label: "Our Structure", href: "/structure" },
+    { label: "Leadership", href: "/leadership" },
+    { label: "Impact", href: "/impact" },
+    { label: "FAQ", href: "/faq" },
+    { label: "News", href: "/blogs" },
+  ];
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 992 && isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [isMobileMenuOpen, handleScroll]);
-
+    const HandleScroll = () => setScrolled(window.scrollY > 20);
+    HandleScroll();
+    window.addEventListener("scroll", HandleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", HandleScroll);
+  }, []);
   return (
     <header className={`app-header ${scrolled ? "scrolled" : ""}`}>
       <div className="container">
@@ -80,17 +41,13 @@ const Header = () => {
           </Link>
           {/* ... rest of the header structure ... */}
           <nav className="desktop-nav">
-            {navLinks.map((NavigationLink) => NavigationLink.href ? (
-              <Link key={`desktop-${NavigationLink.id}`} href={NavigationLink.href} className={`nav-link ${activeSection === NavigationLink.id ? "active" : ""}`}>
+            {navLinks.map((NavigationLink) => (
+              <Link key={NavigationLink.href} href={NavigationLink.href} className={`nav-link ${Pathname === NavigationLink.href || (NavigationLink.href !== "/" && Pathname.startsWith(`${NavigationLink.href}/`)) ? "active" : ""}`}>
                 {NavigationLink.label}
               </Link>
-            ) : (
-              <button key={`desktop-${NavigationLink.id}`} className={`nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => scrollToSection(NavigationLink.id)}>
-                {NavigationLink.label}
-              </button>
             ))}
           </nav>
-          <button className="cta-btn" onClick={() => scrollToSection("contact")}>Explore</button>
+          <Link className="cta-btn" href="/contact">Contact</Link>
           <button className="mobile-toggle" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
             {isMobileMenuOpen ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>}
           </button>
@@ -98,16 +55,12 @@ const Header = () => {
       </div>
       <div className={`mobile-menu ${isMobileMenuOpen ? "mobile-menu-open" : ""}`}>
         <nav className="mobile-nav">
-          {navLinks.map((NavigationLink) => NavigationLink.href ? (
-            <Link key={`mobile-${NavigationLink.id}`} href={NavigationLink.href} className={`mobile-nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => setIsMobileMenuOpen(false)}>
+          {navLinks.map((NavigationLink) => (
+            <Link key={NavigationLink.href} href={NavigationLink.href} className={`mobile-nav-link ${Pathname === NavigationLink.href || (NavigationLink.href !== "/" && Pathname.startsWith(`${NavigationLink.href}/`)) ? "active" : ""}`} onClick={() => setIsMobileMenuOpen(false)}>
               {NavigationLink.label}
             </Link>
-          ) : (
-            <button key={`mobile-${NavigationLink.id}`} className={`mobile-nav-link ${activeSection === NavigationLink.id ? "active" : ""}`} onClick={() => scrollToSection(NavigationLink.id)}>
-              {NavigationLink.label}
-            </button>
           ))}
-          <button className="mobile-cta-btn" onClick={() => scrollToSection("contact")}>Explore</button>
+          <Link className="mobile-cta-btn" href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
         </nav>
       </div>
       <style jsx>{`

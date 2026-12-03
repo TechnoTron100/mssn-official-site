@@ -78,7 +78,7 @@ const About3 = () => {
         </div>
         <div className="row mt-4">
           <div className="col-12 text-center">
-            <a href="#aims" className="btn-outline-cta">
+            <a href="/aims" className="btn-outline-cta">
               Discover Our Aims <span className="arrow">→</span>
             </a>
           </div>

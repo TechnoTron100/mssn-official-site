@@ -41,7 +41,7 @@ const Hero2 = () => {
   }, []);
 
   const scrollToNext = () => {
-    const aboutSection = document.getElementById("about");
+    const aboutSection = document.getElementById("home-links");
     if (aboutSection) aboutSection.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -70,8 +70,8 @@ const Hero2 = () => {
                 <p className="hero-subtitle">Building a community rooted in faith, knowledge, and brotherhood across institutions nationwide.</p>
               </div>
               <div className="hero-btns">
-                <a href="#aims" className="btn btn-primary">Discover Our Aims</a>
-                <a href="#programmes" className="btn btn-outline">Explore Programs</a>
+                <a href="/aims" className="btn btn-primary">Discover Our Aims</a>
+                <a href="/aims" className="btn btn-outline">Explore Programs</a>
               </div>
               <p className="hero-social-proof"><span className="pulse-dot" />1000+ Institutions Nationwide</p>
               <div className="scroll-indicator" onClick={scrollToNext} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && scrollToNext()}>

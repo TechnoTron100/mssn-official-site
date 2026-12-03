@@ -126,7 +126,7 @@ const RecentEvents = () => {
                       <span className="event-date">{event.date}</span>
                       <h4 className="event-title">{event.title}</h4>
                       <p className="event-desc">{event.description}</p>
-                      <a href="#contact" className="event-link">
+                      <a href="/contact" className="event-link">
                         Learn More →
                       </a>
                     </div>
@@ -140,7 +140,7 @@ const RecentEvents = () => {
         {/* ================== BOTTOM CTA ================== */}
         <div className="row mt-5 pt-lg-3">
           <div className="col-12 text-center">
-            <a href="#contact" className="btn-outline-cta">
+            <a href="/contact" className="btn-outline-cta">
               Partner with us for an Event
             </a>
           </div>
