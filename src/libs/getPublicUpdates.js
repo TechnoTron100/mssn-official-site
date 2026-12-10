@@ -1,36 +1,6 @@
 import "server-only";
 
-const CacheDurationSeconds = 60;
-
-const GetPortalApiSettings = () => {
-	const PortalBaseUrl = process.env.MSSN_PORTAL_BASE_URL?.trim().replace(/\/+$/, "");
-	const ApiKey = process.env.MSSN_PUBLIC_UPDATES_API_KEY?.trim();
-
-	if (!PortalBaseUrl || !ApiKey) {
-		return null;
-	}
-
-	try {
-		const ParsedBaseUrl = new URL(PortalBaseUrl);
-		if (!["http:", "https:"].includes(ParsedBaseUrl.protocol)) {
-			return null;
-		}
-	} catch {
-		return null;
-	}
-
-	return { PortalBaseUrl, ApiKey };
-};
-
-const GetRequestOptions = (ApiKey) => ({
-	headers: {
-		"X-Api-Key": ApiKey,
-	},
-	next: {
-		revalidate: CacheDurationSeconds,
-	},
-	signal: AbortSignal.timeout(8000),
-});
+import { GetPortalApiSettings, GetRequestOptions } from "./portalApi";
 
 export async function GetPublicUpdates() {
 	const PortalApiSettings = GetPortalApiSettings();
