@@ -3,6 +3,8 @@ import Header from "@/components/layout/header/Header";
 import Footer2 from "@/components/layout/footer/Footer2";
 import Hero2 from "@/components/sections/hero/Hero2";
 import BackToTop from "@/components/shared/others/BackToTop";
+import { GetWebsiteHero } from "@/libs/getWebsiteHero";
+import { connection } from "next/server";
 
 const Pages = [
 	{ Href: "/about", Title: "About us", Description: "Discover our history, mission and values." },
@@ -17,13 +19,15 @@ const Pages = [
 	{ Href: "/contact", Title: "Contact us", Description: "Get in touch with our team." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+	await connection();
+	const HeroContent = await GetWebsiteHero();
 	return (
 		<div className="page-wrapper">
 			<BackToTop />
 			<Header />
 			<main>
-				<Hero2 />
+				<Hero2 HeroContent={HeroContent} />
 				<section className="mssn-page-directory" id="home-links">
 					<div className="container">
 						<p className="mssn-page-directory__eyebrow">Discover MSSN A-Zone</p>

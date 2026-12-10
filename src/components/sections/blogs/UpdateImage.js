@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function UpdateImage({ Src, Alt, Variant }) {
+export default function UpdateImage({ Src, Alt, Variant, OmitOnFailure = false }) {
 	const [HasFailed, SetHasFailed] = useState(!Src);
+	const ImageRef = useRef(null);
+	useEffect(() =>
+	{
+		const Image = ImageRef.current;
+		SetHasFailed(!Src || !!(Image?.complete && Image.naturalWidth === 0));
+	}, [Src]);
+	if (HasFailed && OmitOnFailure) return null;
 
 	return (
 		<div className={`mssn-news-image mssn-news-image--${Variant}`}>
@@ -14,6 +21,7 @@ export default function UpdateImage({ Src, Alt, Variant }) {
 				</div>
 			) : (
 				<img
+					ref={ImageRef}
 					src={Src}
 					alt={Alt}
 					loading={Variant === "featured" ? "eager" : "lazy"}
